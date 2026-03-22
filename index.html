@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>⚡ PowerGrid — Tamil Nadu Electricity Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#070c1a;--bg2:#0d1426;--card:#111827;--card2:#1a2340;
+  --border:#1e2d47;--border2:#253352;
+  --accent:#f5a623;--accent2:#ff6b35;--electric:#00d4ff;
+  --green:#00e676;--yellow:#ffea00;--red:#ff1744;
+  --text:#e8edf6;--text2:#8892b0;--text3:#3d4a63;
+  --font-d:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;
+  --shadow:0 8px 40px rgba(0,0,0,.5);
+  --glow:0 0 24px rgba(245,166,35,.25);
+  --glow-e:0 0 24px rgba(0,212,255,.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;font-size:15px}
+.hidden{display:none!important}
+.gradient-text{background:linear-gradient(135deg,var(--accent),var(--electric));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:200;display:flex;align-items:center;gap:1.5rem;padding:.8rem 2rem;background:rgba(7,12,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:var(--font-d);font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:-.5px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.nav-links{display:flex;list-style:none;gap:.15rem;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:6px;transition:all .2s;cursor:pointer;display:block}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card2)}
+.nav-cta{background:var(--accent);color:#000;border:none;padding:.45rem 1.1rem;border-radius:8px;font-weight:700;font-family:var(--font-b);cursor:pointer;font-size:.85rem;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* PAGE HEADER */
+.page-header{padding:2.5rem 3rem 2rem;border-bottom:1px solid var(--border);background:var(--bg2)}
+.page-header h1{font-family:var(--font-d);font-size:1.8rem;font-weight:800;margin-bottom:.25rem}
+.page-header p{color:var(--text2);font-size:.9rem}
+.breadcrumb{font-size:.75rem;color:var(--text3);margin-bottom:.75rem}
+.breadcrumb span{color:var(--text2);cursor:pointer}
+.breadcrumb span:hover{color:var(--accent)}
+
+/* BUTTONS */
+.btn-p{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;padding:.7rem 1.6rem;border-radius:10px;font-weight:700;font-family:var(--font-b);font-size:.9rem;cursor:pointer;transition:all .25s;box-shadow:0 4px 20px rgba(245,166,35,.3)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,166,35,.5)}
+.btn-s{background:transparent;color:var(--text);border:1px solid var(--border);padding:.7rem 1.6rem;border-radius:10px;font-weight:500;font-family:var(--font-b);font-size:.9rem;cursor:pointer;transition:all .25s}
+.btn-s:hover{background:var(--card2);border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.35rem .8rem;font-size:.78rem;border-radius:6px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
+.card h3{font-family:var(--font-d);font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:.8rem;color:var(--text2);font-weight:500}
+.form-group input,.form-group select,.form-group textarea{background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:var(--font-b);font-size:.9rem;padding:.6rem .85rem;border-radius:8px;outline:none;transition:border-color .2s;-webkit-appearance:none;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group select option{background:var(--card)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-actions{display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap}
+
+/* ALERTS */
+.alert{padding:.85rem 1.1rem;border-radius:10px;margin-bottom:.85rem;font-size:.85rem;display:flex;align-items:flex-start;gap:.6rem}
+.alert-s{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.25);color:var(--green)}
+.alert-e{background:rgba(255,23,68,.1);border:1px solid rgba(255,23,68,.25);color:var(--red)}
+.alert-i{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--electric)}
+.alert-w{background:rgba(255,234,0,.1);border:1px solid rgba(255,234,0,.25);color:var(--yellow)}
+
+/* STATUS BADGES */
+.badge{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.badge-pending{background:rgba(255,234,0,.15);color:var(--yellow);border:1px solid rgba(255,234,0,.3)}
+.badge-approved{background:rgba(0,230,118,.15);color:var(--green);border:1px solid rgba(0,230,118,.3)}
+.badge-rejected{background:rgba(255,23,68,.15);color:var(--red);border:1px solid rgba(255,23,68,.3)}
+.badge-processing{background:rgba(0,212,255,.15);color:var(--electric);border:1px solid rgba(0,212,255,.3)}
+.badge-completed{background:rgba(245,166,35,.15);color:var(--accent);border:1px solid rgba(245,166,35,.3)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+thead tr{background:var(--card2)}
+th{padding:.8rem 1rem;text-align:left;color:var(--text2);font-weight:600;font-size:.75rem;letter-spacing:.5px;white-space:nowrap}
+td{padding:.8rem 1rem;border-top:1px solid var(--border);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.015)}
+
+/* STEPPER */
+.stepper{display:flex;margin-bottom:2rem}
+.stepper-step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.stepper-step:not(:last-child)::after{content:'';position:absolute;top:15px;left:50%;width:100%;height:2px;background:var(--border);z-index:0;transition:background .4s}
+.stepper-step.done:not(:last-child)::after{background:var(--accent)}
+.step-dot{width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;z-index:1;position:relative;margin-bottom:.4rem;transition:all .3s}
+.stepper-step.active .step-dot{background:var(--accent);border-color:var(--accent);color:#000;box-shadow:0 0 14px rgba(245,166,35,.5)}
+.stepper-step.done .step-dot{background:var(--green);border-color:var(--green);color:#000}
+.step-label{font-size:.65rem;color:var(--text2);text-align:center;max-width:70px}
+
+/* FOOTER */
+.footer{padding:2rem 3rem;background:var(--bg2);border-top:1px solid var(--border);display:flex;align-items:center;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
+.footer-brand{font-family:var(--font-d);font-weight:800;color:var(--accent);font-size:1rem}
+.footer-links{display:flex;gap:1.25rem}
+.footer-links a{text-decoration:none;color:var(--text2);font-size:.8rem;transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:var(--text)}
+.footer-copy{color:var(--text3);font-size:.75rem}
+
+/* ============================
+   HOME PAGE
+   ============================ */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:center;padding:4.5rem 3rem 4rem;min-height:88vh}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(245,166,35,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,.035) 1px,transparent 1px);background-size:55px 55px}
+.hero-glow{position:absolute;top:-100px;right:200px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,166,35,.08) 0%,transparent 70%);z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);border-radius:20px;font-size:.75rem;font-weight:600;color:var(--accent);letter-spacing:.5px;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-content h1{font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.6rem);font-weight:800;line-height:1.05;margin-bottom:1.1rem;letter-spacing:-1px}
+.hero-content p{color:var(--text2);font-size:1rem;max-width:480px;margin-bottom:2rem;line-height:1.75}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.stat span{display:block;font-family:var(--font-d);font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1}
+.stat label{font-size:.72rem;color:var(--text2);letter-spacing:.5px;margin-top:.2rem}
+
+/* POWER CARD */
+.power-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.75rem;width:100%;max-width:360px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite;position:relative;z-index:1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pc-header{font-family:var(--font-d);font-size:.75rem;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.5s ease-in-out infinite;flex-shrink:0}
+.meter-ring-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:1.25rem}
+.meter-ring-wrap svg{width:110px;height:110px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bg);stroke-width:9}
+.ring-fill{fill:none;stroke:url(#ringGrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:40;filter:drop-shadow(0 0 8px rgba(245,166,35,.6));transition:stroke-dashoffset 1.5s ease}
+.meter-center{position:absolute;display:flex;align-items:center;justify-content:center;width:110px;height:110px}
+.meter-val{font-family:var(--font-d);font-size:1.7rem;font-weight:800;color:var(--text);line-height:1}
+.meter-unit{font-size:.7rem;color:var(--text2);margin-bottom:6px;align-self:flex-end}
+.meter-label{font-size:.7rem;color:var(--text2);margin-top:.4rem;letter-spacing:.5px}
+.region-list{display:flex;flex-direction:column;gap:.4rem}
+.region-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem .7rem;border-radius:8px;background:rgba(255,255,255,.03);font-size:.8rem;font-weight:500}
+.region-row span.green{color:var(--green);font-size:.72rem}
+.region-row span.yellow{color:var(--yellow);font-size:.72rem}
+
+/* SERVICES */
+.services-section{padding:4.5rem 3rem;background:var(--bg2)}
+.services-section h2,.hw-section h2,.stats-section h2{font-family:var(--font-d);font-size:2rem;font-weight:800;text-align:center;margin-bottom:.4rem;letter-spacing:-.5px}
+.section-sub{text-align:center;color:var(--text2);margin-bottom:2.5rem;font-size:.9rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;max-width:1100px;margin:0 auto}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--electric));opacity:0;transition:opacity .25s}
+.svc-card:hover{transform:translateY(-4px);border-color:rgba(245,166,35,.25);box-shadow:var(--glow)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{font-size:1.8rem;margin-bottom:.85rem;display:block}
+.svc-card h3{font-family:var(--font-d);font-weight:700;margin-bottom:.4rem;font-size:1rem}
+.svc-card p{color:var(--text2);font-size:.82rem;line-height:1.6;margin-bottom:.85rem}
+.svc-tag{display:inline-block;padding:.18rem .6rem;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2);border-radius:20px;font-size:.7rem;color:var(--accent);font-weight:600}
+
+/* HOW IT WORKS */
+.hw-section{padding:4.5rem 3rem}
+.steps-row{display:flex;align-items:center;gap:.75rem;max-width:960px;margin:1.75rem auto 0;flex-wrap:wrap;justify-content:center}
+.step-box{flex:1;min-width:170px;max-width:210px;text-align:center;padding:1.35rem;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.step-num{font-family:var(--font-d);font-size:2.2rem;font-weight:800;color:rgba(245,166,35,.18);margin-bottom:.6rem}
+.step-box h3{font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.step-box p{color:var(--text2);font-size:.78rem;line-height:1.6}
+.step-arrow{font-size:1.2rem;color:var(--border);flex-shrink:0}
+
+/* QUICK TRACK on HOME */
+.track-section{padding:4.5rem 3rem;background:var(--bg2);display:flex;justify-content:center}
+.track-box{max-width:580px;width:100%;text-align:center}
+.track-box h2{font-family:var(--font-d);font-size:1.8rem;font-weight:800;margin-bottom:.4rem}
+.track-box p{color:var(--text2);margin-bottom:1.75rem}
+.track-inp{display:flex;gap:.4rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.4rem}
+.track-inp input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font-b);font-size:.9rem;padding:.45rem .7rem}
+.track-inp input::placeholder{color:var(--text3)}
+.track-inp button{background:var(--accent);color:#000;border:none;padding:.5rem 1.25rem;border-radius:8px;font-weight:700;font-family:var(--font-b);cursor:pointer;transition:all .2s;white-space:nowrap}
+.track-inp button:hover{background:var(--accent2)}
+.track-result{margin-top:1.25rem;padding:1.1rem;border-radius:12px;text-align:left;background:var(--card);border:1px solid var(--border);animation:fadeIn .3s ease}
+
+/* ============================
+   APPLY PAGE
+   ============================ */
+.apply-wrap{max-width:780px;margin:0 auto;padding:2.5rem 2rem}
+
+/* ============================
+   TRACK PAGE
+   ============================ */
+.track-wrap{padding:2.5rem 3rem;max-width:860px}
+.timeline{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.85rem 0}
+.tl-step{flex:1;min-width:72px;text-align:center}
+.tl-dot{width:34px;height:34px;border-radius:50%;margin:0 auto .35rem;display:flex;align-items:center;justify-content:center;font-size:.85rem;border:2px solid var(--border);background:var(--card);transition:all .3s}
+.tl-dot.done{background:var(--accent);border-color:var(--accent);color:#000;box-shadow:0 0 12px rgba(245,166,35,.4)}
+.tl-dot.current{background:var(--electric);border-color:var(--electric);color:#000;box-shadow:0 0 12px rgba(0,212,255,.4)}
+.tl-label{font-size:.65rem;color:var(--text2)}
+.tl-line{flex:1;height:2px;background:var(--border);min-width:20px}
+.tl-line.done{background:var(--accent)}
+
+/* ============================
+   DASHBOARD
+   ============================ */
+.dash-wrap{padding:2.5rem 3rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.75rem}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.35rem;transition:all .25s}
+.kpi-card:hover{border-color:var(--border2)}
+.kpi-card .kc-label{font-size:.7rem;color:var(--text2);margin-bottom:.4rem;letter-spacing:.5px;text-transform:uppercase}
+.kpi-card .kc-val{font-family:var(--font-d);font-size:1.9rem;font-weight:800;line-height:1}
+.kpi-card .kc-delta{font-size:.72rem;color:var(--green);margin-top:.25rem}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.75rem}
+.bar-item{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem}
+.bar-label{font-size:.75rem;color:var(--text2);min-width:90px;text-transform:capitalize}
+.bar-track{flex:1;background:var(--bg2);border-radius:4px;height:18px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.bar-count{font-size:.75rem;font-weight:700;min-width:22px;text-align:right}
+
+/* ============================
+   ADMIN PAGE
+   ============================ */
+.admin-wrap{padding:2.5rem 3rem}
+.admin-login-wrap{padding:3rem;max-width:440px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.75rem;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-box h3{font-family:var(--font-d);font-weight:700;font-size:1.05rem;margin-bottom:1.1rem}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:3rem 1.5rem;min-height:auto}
+  .power-card{display:none}
+  .services-section,.hw-section,.track-section,.dash-wrap,.track-wrap,.apply-wrap,.admin-wrap,.admin-login-wrap{padding:2rem 1.25rem}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:1}
+  .charts-row{grid-template-columns:1fr}
+  .page-header{padding:1.75rem 1.25rem 1.25rem}
+  .footer{flex-direction:column;gap:.85rem;padding:1.75rem 1.25rem}
+  .navbar{padding:.75rem 1.25rem}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand" onclick="showPage('home')">⚡ PowerGrid</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('apply')" id="nav-apply">New Connection</a></li>
+    <li><a onclick="showPage('track')" id="nav-track">Track Status</a></li>
+    <li><a onclick="showPage('dashboard')" id="nav-dashboard">Dashboard</a></li>
+    <li><a onclick="showPage('admin')" id="nav-admin">Admin</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('apply')">Apply Now</button>
+</nav>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Tamil Nadu Electricity Board</div>
+      <h1>Power Your<br/><span class="gradient-text">Future Today</span></h1>
+      <p>Apply for new electricity connections, track your application, manage accounts — all in one place. Serving millions of Tamil Nadu households and businesses.</p>
+      <div class="hero-actions">
+        <button class="btn-p" onclick="showPage('apply')">Apply for Connection</button>
+        <button class="btn-s" onclick="showPage('track')">Track Application</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>2.4M+</span><label>Active Connections</label></div>
+        <div class="stat"><span>98.6%</span><label>Grid Uptime</label></div>
+        <div class="stat"><span>48hrs</span><label>Avg. Approval</label></div>
+      </div>
+    </div>
+    <div>
+      <div class="power-card">
+        <div class="pc-header"><div class="live-dot"></div>Live Grid Status</div>
+        <div class="meter-ring-wrap" style="position:relative">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f5a623"/>
+                <stop offset="100%" stop-color="#00d4ff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="50" class="ring-bg"/>
+            <circle cx="60" cy="60" r="50" class="ring-fill" id="mainRing"/>
+          </svg>
+          <div class="meter-center" style="position:absolute;top:0;left:50%;transform:translateX(-50%)">
+            <div style="display:flex;align-items:flex-end;gap:.1rem">
+              <span class="meter-val" id="gridLoad">87</span>
+              <span class="meter-unit">%</span>
+            </div>
+          </div>
+          <div class="meter-label">Grid Load</div>
+        </div>
+        <div class="region-list">
+          <div class="region-row">Chennai <span class="green">● Stable</span></div>
+          <div class="region-row">Coimbatore <span class="green">● Stable</span></div>
+          <div class="region-row">Madurai <span class="yellow">● Moderate</span></div>
+          <div class="region-row">Salem <span class="green">● Stable</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <h2>Our Services</h2>
+    <p class="section-sub">Everything you need for electricity connections in Tamil Nadu</p>
+    <div class="services-grid">
+      <div class="svc-card" onclick="showPage('apply')"><span class="svc-icon">🏠</span><h3>Domestic Connection</h3><p>New household electricity connections for residential properties with single-phase supply.</p><span class="svc-tag">LT Connection</span></div>
+      <div class="svc-card" onclick="showPage('apply')"><span class="svc-icon">🏭</span><h3>Commercial Connection</h3><p>Three-phase commercial connections for shops, offices, and small businesses.</p><span class="svc-tag">HT/LT Available</span></div>
+      <div class="svc-card" onclick="showPage('apply')"><span class="svc-icon">⚙️</span><h3>Industrial Connection</h3><p>High-tension industrial connections with dedicated transformer and metering systems.</p><span class="svc-tag">HT Connection</span></div>
+      <div class="svc-card" onclick="showPage('apply')"><span class="svc-icon">🌾</span><h3>Agricultural Connection</h3><p>Subsidized connections for agricultural pump sets and farm irrigation systems.</p><span class="svc-tag">Subsidized</span></div>
+      <div class="svc-card" onclick="showPage('track')"><span class="svc-icon">📡</span><h3>Load Enhancement</h3><p>Increase or modify your existing connection load capacity as per requirements.</p><span class="svc-tag">Modification</span></div>
+      <div class="svc-card"><span class="svc-icon">☀️</span><h3>Solar Net Metering</h3><p>Register your rooftop solar panel system and start exporting power to the grid.</p><span class="svc-tag">Green Energy</span></div>
+    </div>
+  </section>
+
+  <section class="hw-section">
+    <h2>How It Works</h2>
+    <div class="steps-row">
+      <div class="step-box"><div class="step-num">01</div><h3>Submit Application</h3><p>Fill the online form with property and personal details. Upload required documents.</p></div>
+      <div class="step-arrow">→</div>
+      <div class="step-box"><div class="step-num">02</div><h3>Verification</h3><p>Our team verifies documents and schedules a site inspection within 48 hours.</p></div>
+      <div class="step-arrow">→</div>
+      <div class="step-box"><div class="step-num">03</div><h3>Pay Estimate</h3><p>Receive cost estimate, pay security deposit and connection charges online.</p></div>
+      <div class="step-arrow">→</div>
+      <div class="step-box"><div class="step-num">04</div><h3>Get Connected</h3><p>Field team installs the connection and activates your meter within 7 working days.</p></div>
+    </div>
+  </section>
+
+  <section class="track-section">
+    <div class="track-box">
+      <h2>Track Your Application</h2>
+      <p>Enter your application reference number to check status</p>
+      <div class="track-inp">
+        <input type="text" id="homeTrackInput" placeholder="e.g. TN-2024-00101"/>
+        <button onclick="homeTrack()">Track →</button>
+      </div>
+      <div id="homeTrackResult" class="track-result hidden"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">⚡ PowerGrid — Tamil Nadu EB</div>
+    <div class="footer-links"><a>About</a><a>Tariff</a><a>Grievance</a><a>Contact</a><a>RTI</a></div>
+    <p class="footer-copy">© 2024 Tamil Nadu Electricity Board. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- ============================================================
+     APPLY PAGE
+     ============================================================ -->
+<div id="page-apply" class="page">
+  <div class="page-header">
+    <div class="breadcrumb"><span onclick="showPage('home')">Home</span> / New Connection Application</div>
+    <h1>⚡ New Connection Application</h1>
+    <p>Fill in the form below to apply for a new electricity connection</p>
+  </div>
+  <div class="apply-wrap">
+    <div class="stepper" id="applyStepperUI">
+      <div class="stepper-step active" id="si1"><div class="step-dot">1</div><div class="step-label">Personal Info</div></div>
+      <div class="stepper-step" id="si2"><div class="step-dot">2</div><div class="step-label">Connection Details</div></div>
+      <div class="stepper-step" id="si3"><div class="step-dot">3</div><div class="step-label">Documents</div></div>
+      <div class="stepper-step" id="si4"><div class="step-dot">4</div><div class="step-label">Review & Submit</div></div>
+    </div>
+    <div id="applyAlertBox"></div>
+
+    <!-- Step 1 -->
+    <div id="aStep1">
+      <div class="card" style="margin-bottom:1rem">
+        <h3>👤 Personal Information</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name *</label><input id="aName" placeholder="e.g. Rajesh Kumar"/></div>
+          <div class="form-group"><label>Mobile Number *</label><input id="aPhone" placeholder="10-digit mobile" type="tel"/></div>
+          <div class="form-group"><label>Email Address</label><input id="aEmail" placeholder="email@example.com" type="email"/></div>
+          <div class="form-group"><label>Aadhaar Number *</label><input id="aAadhaar" placeholder="XXXX XXXX XXXX" maxlength="14"/></div>
+          <div class="form-group full"><label>Complete Address *</label><textarea id="aAddress" placeholder="Door No, Street, Area, City"></textarea></div>
+          <div class="form-group"><label>District *</label>
+            <select id="aDistrict"><option value="">Select District</option><option>Chennai</option><option>Coimbatore</option><option>Madurai</option><option>Trichy</option><option>Salem</option><option>Tirunelveli</option><option>Vellore</option><option>Erode</option><option>Thanjavur</option><option>Dindigul</option></select>
+          </div>
+          <div class="form-group"><label>Pincode *</label><input id="aPincode" placeholder="6-digit pincode" maxlength="6"/></div>
+        </div>
+      </div>
+      <div class="form-actions"><button class="btn-p" onclick="applyNext(2)">Next: Connection Details →</button></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="aStep2" class="hidden">
+      <div class="card" style="margin-bottom:1rem">
+        <h3>⚡ Connection Details</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Connection Type *</label>
+            <select id="aConnType"><option value="">Select Type</option><option>Domestic (LT)</option><option>Commercial (LT)</option><option>Commercial (HT)</option><option>Industrial (HT)</option><option>Agricultural</option><option>Solar Net Metering</option></select>
+          </div>
+          <div class="form-group"><label>Required Load (kW) *</label><input id="aLoad" type="number" placeholder="e.g. 5" min="0.5" step="0.5"/></div>
+          <div class="form-group"><label>Phase Type *</label>
+            <select id="aPhase"><option value="">Select Phase</option><option>Single Phase (1Ph)</option><option>Three Phase (3Ph)</option></select>
+          </div>
+          <div class="form-group"><label>Purpose of Use *</label>
+            <select id="aPurpose"><option value="">Select Purpose</option><option>Residence</option><option>Shop / Retail</option><option>Office</option><option>Manufacturing</option><option>Agriculture / Pump</option><option>Hotel / Restaurant</option><option>Hospital</option><option>Educational Institution</option></select>
+          </div>
+          <div class="form-group full"><label>Property Description *</label><textarea id="aPropDesc" placeholder="Describe the property (e.g. 2-storey residential building, 800 sq.ft)"></textarea></div>
+          <div class="form-group"><label>Expected Connection Date</label><input id="aExpDate" type="date"/></div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-s" onclick="applyNext(1)">← Back</button>
+        <button class="btn-p" onclick="applyNext(3)">Next: Documents →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="aStep3" class="hidden">
+      <div class="card" style="margin-bottom:1rem">
+        <h3>📄 Documents Required</h3>
+        <div class="alert alert-i" style="margin-bottom:1rem">ℹ Documents are simulated. Upload any file to proceed.</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Proof of Identity (Aadhaar/PAN) *</label><input id="aDocId" type="file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+          <div class="form-group"><label>Proof of Address *</label><input id="aDocAddr" type="file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+          <div class="form-group"><label>Property Tax Receipt *</label><input id="aDocTax" type="file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+          <div class="form-group"><label>Site Plan / Layout</label><input id="aDocPlan" type="file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+          <div class="form-group full"><label>Additional Notes</label><textarea id="aAddNotes" placeholder="Any special requirements"></textarea></div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-s" onclick="applyNext(2)">← Back</button>
+        <button class="btn-p" onclick="applyNext(4)">Review Application →</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="aStep4" class="hidden">
+      <div class="card" style="margin-bottom:1rem">
+        <h3>📋 Review Your Application</h3>
+        <div id="aReviewContent" style="font-size:.88rem;line-height:1.8"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-s" onclick="applyNext(3)">← Edit</button>
+        <button class="btn-p" onclick="applySubmit()">Submit Application ✓</button>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div id="aSuccess" class="hidden" style="text-align:center;padding:3rem 1rem">
+      <div style="font-size:3.5rem;margin-bottom:.75rem">✅</div>
+      <h2 style="font-family:var(--font-d);font-size:1.9rem;font-weight:800;margin-bottom:.6rem">Application Submitted!</h2>
+      <p style="color:var(--text2);margin-bottom:1.1rem">Your application has been received and is under review.</p>
+      <div id="aRefNum" style="font-family:var(--font-d);font-size:1.4rem;color:var(--accent);font-weight:800;margin-bottom:1.75rem"></div>
+      <p style="color:var(--text2);font-size:.85rem;margin-bottom:1.75rem">Save this reference number to track your application.</p>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-p" onclick="showPage('track')">Track Status</button>
+        <button class="btn-s" onclick="showPage('home')">Go Home</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-brand">⚡ PowerGrid — Tamil Nadu EB</div><p class="footer-copy">© 2024 Tamil Nadu Electricity Board</p></footer>
+</div>
+
+<!-- ============================================================
+     TRACK PAGE
+     ============================================================ -->
+<div id="page-track" class="page">
+  <div class="page-header">
+    <div class="breadcrumb"><span onclick="showPage('home')">Home</span> / Track Application</div>
+    <h1>📡 Track Your Application</h1>
+    <p>Enter your reference number or phone to check status</p>
+  </div>
+  <div class="track-wrap">
+    <div class="card" style="margin-bottom:1.25rem">
+      <h3>🔍 Search Application</h3>
+      <div class="form-grid">
+        <div class="form-group"><label>Reference Number</label><input id="tRef" placeholder="e.g. TN-2024-00101"/></div>
+        <div class="form-group"><label>OR Mobile Number</label><input id="tPhone" placeholder="10-digit mobile" type="tel"/></div>
+      </div>
+      <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap">
+        <button class="btn-p btn-sm" onclick="trackSearch()">Search →</button>
+        <button class="btn-s btn-sm" onclick="trackShowAll()">Show All</button>
+      </div>
+    </div>
+    <div class="alert alert-i">ℹ Try: <strong>TN-2024-00101</strong> to <strong>TN-2024-00105</strong> or click "Show All"</div>
+    <div id="trackResults" style="margin-top:1rem"></div>
+  </div>
+  <footer class="footer"><div class="footer-brand">⚡ PowerGrid — Tamil Nadu EB</div><p class="footer-copy">© 2024 Tamil Nadu Electricity Board</p></footer>
+</div>
+
+<!-- ============================================================
+     DASHBOARD PAGE
+     ============================================================ -->
+<div id="page-dashboard" class="page">
+  <div class="page-header">
+    <div class="breadcrumb"><span onclick="showPage('home')">Home</span> / Dashboard</div>
+    <h1>📊 Application Dashboard</h1>
+    <p>Overview of all electricity connection applications</p>
+  </div>
+  <div class="dash-wrap">
+    <div class="kpi-grid" id="dashKPI"></div>
+    <div class="charts-row">
+      <div class="card"><h3>Status Breakdown</h3><div id="dashStatusChart"></div></div>
+      <div class="card"><h3>Connection Types</h3><div id="dashTypeChart"></div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem">
+        <h3 style="margin:0">📋 All Applications</h3>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <input id="dashSearch" type="text" placeholder="Search..." oninput="dashFilter()" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:8px;font-family:var(--font-b);font-size:.82rem;outline:none;width:160px"/>
+          <select id="dashStatus" onchange="dashFilter()" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:8px;font-family:var(--font-b);font-size:.82rem;outline:none">
+            <option value="">All Status</option><option value="pending">Pending</option><option value="processing">Processing</option><option value="approved">Approved</option><option value="completed">Completed</option><option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Ref No.</th><th>Applicant</th><th>Type</th><th>Load</th><th>District</th><th>Date</th><th>Status</th></tr></thead><tbody id="dashTableBody"></tbody></table></div>
+      <div id="dashPager" style="display:flex;gap:.4rem;justify-content:center;margin-top:1rem;flex-wrap:wrap"></div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-brand">⚡ PowerGrid — Tamil Nadu EB</div><p class="footer-copy">© 2024 Tamil Nadu Electricity Board</p></footer>
+</div>
+
+<!-- ============================================================
+     ADMIN PAGE
+     ============================================================ -->
+<div id="page-admin" class="page">
+  <div class="page-header">
+    <div class="breadcrumb"><span onclick="showPage('home')">Home</span> / Admin Panel</div>
+    <h1>🔧 Admin Panel</h1>
+    <p>Manage applications, update statuses, and oversee operations</p>
+  </div>
+
+  <!-- Login -->
+  <div id="adminLogin" class="admin-login-wrap">
+    <div class="card">
+      <h3>🔐 Admin Login</h3>
+      <div class="alert alert-i" style="margin-bottom:1rem">Demo: username <strong>admin</strong> / password <strong>admin123</strong></div>
+      <div class="form-group" style="margin-bottom:.85rem"><label>Username</label><input id="alUser" value="admin"/></div>
+      <div class="form-group" style="margin-bottom:1.1rem"><label>Password</label><input id="alPass" type="password" placeholder="Password"/></div>
+      <div id="alError"></div>
+      <button class="btn-p" onclick="doAdminLogin()" style="width:100%">Login →</button>
+    </div>
+  </div>
+
+  <!-- Panel -->
+  <div id="adminPanel" class="hidden admin-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+      <div><div style="font-family:var(--font-d);font-size:1rem;font-weight:700">Welcome, Administrator</div><div style="color:var(--text2);font-size:.82rem">Manage all electricity connection applications</div></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn-s btn-sm" onclick="exportCSV()">📥 Export CSV</button>
+        <button class="btn-s btn-sm" onclick="addSampleApp()">+ Add Sample</button>
+        <button class="btn-s btn-sm" onclick="doAdminLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:1.25rem">
+      <h3>🗂 Application Management</h3>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <input id="adminSearch" type="text" placeholder="Search by name, ID, area..." oninput="adminFilter()" style="flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.55rem .8rem;border-radius:8px;font-family:var(--font-b);font-size:.85rem;outline:none"/>
+        <select id="adminSF" onchange="adminFilter()" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.55rem .7rem;border-radius:8px;font-family:var(--font-b);font-size:.85rem;outline:none">
+          <option value="">All Status</option><option value="pending">Pending</option><option value="processing">Processing</option><option value="approved">Approved</option><option value="completed">Completed</option><option value="rejected">Rejected</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ref No.</th><th>Applicant</th><th>Phone</th><th>Type</th><th>Load</th><th>District</th><th>Date</th><th>Status</th><th>Edit</th><th>Delete</th></tr></thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>✏️ Update Application</h3>
+      <input type="hidden" id="editModalId"/>
+      <div class="form-group" style="margin-bottom:.85rem">
+        <label>Status</label>
+        <select id="editModalStatus" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.6rem;border-radius:8px;font-family:var(--font-b);width:100%">
+          <option value="pending">Pending</option><option value="processing">Processing</option><option value="approved">Approved</option><option value="completed">Completed</option><option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:1.1rem">
+        <label>Remarks</label>
+        <textarea id="editModalRemarks" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.6rem;border-radius:8px;font-family:var(--font-b);width:100%;min-height:75px;resize:vertical;outline:none"></textarea>
+      </div>
+      <div style="display:flex;gap:.6rem;justify-content:flex-end">
+        <button class="btn-s btn-sm" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-p btn-sm" onclick="saveEdit()">Save Changes ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="footer-brand">⚡ PowerGrid — Tamil Nadu EB</div><p class="footer-copy">© 2024 Tamil Nadu Electricity Board</p></footer>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT — ALL LOGIC
+     ============================================================ -->
+<script>
+// ==================== DATABASE (localStorage) ====================
+const DB = {
+  get:(k)=>JSON.parse(localStorage.getItem(k)||'[]'),
+  set:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+  seed(){
+    if(localStorage.getItem('pg_v2_seeded'))return;
+    this.set('pg_apps',[
+      {id:'TN-2024-00101',name:'Rajesh Kumar',phone:'9876543210',email:'rajesh@email.com',address:'12 Anna Nagar, Chennai',district:'Chennai',pincode:'600040',type:'Domestic (LT)',load:'5',phase:'Single Phase (1Ph)',purpose:'Residence',desc:'2-bedroom house 800 sqft',status:'approved',remarks:'Installation scheduled for next week',date:'2024-01-10'},
+      {id:'TN-2024-00102',name:'Priya Sundaram',phone:'9876543211',email:'priya@email.com',address:'45 RS Puram, Coimbatore',district:'Coimbatore',pincode:'641002',type:'Commercial (LT)',load:'20',phase:'Three Phase (3Ph)',purpose:'Shop / Retail',desc:'Textile showroom ground floor',status:'processing',remarks:'Site inspection completed, estimate pending',date:'2024-01-15'},
+      {id:'TN-2024-00103',name:'Arun Selvaraj',phone:'9876543212',email:'',address:'Survey No 123, Thirumangalam',district:'Madurai',pincode:'625706',type:'Agricultural',load:'10',phase:'Three Phase (3Ph)',purpose:'Agriculture / Pump',desc:'Irrigation pump for 5-acre farm',status:'pending',remarks:'Awaiting subsidy approval documents',date:'2024-01-18'},
+      {id:'TN-2024-00104',name:'Kavitha Rajan',phone:'9876543213',email:'kavitha@corp.com',address:'SIPCOT Industrial Estate, Salem',district:'Salem',pincode:'636302',type:'Industrial (HT)',load:'150',phase:'Three Phase (3Ph)',purpose:'Manufacturing',desc:'Textile mill 10000 sqft',status:'completed',remarks:'Connection active since Jan 8, 2024',date:'2024-01-05'},
+      {id:'TN-2024-00105',name:'Muthu Krishnan',phone:'9876543214',email:'',address:'78 Puthur Main Road, Trichy',district:'Trichy',pincode:'620017',type:'Domestic (LT)',load:'3',phase:'Single Phase (1Ph)',purpose:'Residence',desc:'1-bedroom house',status:'rejected',remarks:'Rejected: Incomplete property tax documents. Please reapply.',date:'2024-01-20'},
+    ]);
+    localStorage.setItem('pg_v2_seeded','1');
+  }
+};
+DB.seed();
+
+// ==================== PAGE NAVIGATION ====================
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const na=document.getElementById('nav-'+id);
+  if(na)na.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='dashboard')dashInit();
+  if(id==='admin')adminFilter();
+}
+
+// ==================== METER ANIMATION ====================
+function animMeter(pct){
+  const ring=document.getElementById('mainRing');
+  if(!ring)return;
+  const c=2*Math.PI*50;
+  ring.style.strokeDasharray=c;
+  ring.style.strokeDashoffset=c-(pct/100)*c;
+  document.getElementById('gridLoad').textContent=pct;
+}
+setTimeout(()=>animMeter(87),400);
+setInterval(()=>animMeter(80+Math.floor(Math.random()*14)),4000);
+
+// ==================== HOME TRACK ====================
+function homeTrack(){
+  const val=(document.getElementById('homeTrackInput').value||'').trim().toUpperCase();
+  const el=document.getElementById('homeTrackResult');
+  if(!val){el.className='track-result';el.innerHTML='<span style="color:var(--red)">Please enter a reference number</span>';return;}
+  const apps=DB.get('pg_apps');
+  const app=apps.find(a=>a.id===val);
+  el.classList.remove('hidden');
+  if(!app){el.innerHTML=`<div class="alert alert-e">⚠ No application found for <strong>${val}</strong></div>`;return;}
+  el.innerHTML=renderMiniCard(app);
+}
+document.getElementById('homeTrackInput').addEventListener('keydown',e=>{if(e.key==='Enter')homeTrack()});
+
+function renderMiniCard(a){
+  return`<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem">
+    <div><div style="font-family:var(--font-d);font-weight:700">${a.name}</div><div style="color:var(--accent);font-size:.8rem">${a.id}</div></div>
+    <span class="badge badge-${a.status}">${a.status}</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;font-size:.82rem">
+    <div><span style="color:var(--text2)">Type:</span> ${a.type}</div>
+    <div><span style="color:var(--text2)">Load:</span> ${a.load} kW</div>
+    <div><span style="color:var(--text2)">Area:</span> ${a.district}</div>
+    <div><span style="color:var(--text2)">Date:</span> ${a.date}</div>
+  </div>
+  <div style="margin-top:.6rem;font-size:.82rem;color:var(--text2)">Remarks: <span style="color:var(--text)">${a.remarks}</span></div>`;
+}
+
+// ==================== APPLY PAGE ====================
+let applyStep=1;
+function applyAlert(msg,type='e'){
+  const b=document.getElementById('applyAlertBox');
+  b.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;
+  setTimeout(()=>b.innerHTML='',4000);
+}
+function validateApplyStep(s){
+  if(s===1){
+    if(!document.getElementById('aName').value.trim()){applyAlert('Please enter your full name');return false;}
+    if(!/^\d{10}$/.test(document.getElementById('aPhone').value.trim())){applyAlert('Please enter a valid 10-digit mobile number');return false;}
+    if(!document.getElementById('aAddress').value.trim()){applyAlert('Please enter your complete address');return false;}
+    if(!document.getElementById('aDistrict').value){applyAlert('Please select your district');return false;}
+    if(!/^\d{6}$/.test(document.getElementById('aPincode').value.trim())){applyAlert('Please enter a valid 6-digit pincode');return false;}
+  }
+  if(s===2){
+    if(!document.getElementById('aConnType').value){applyAlert('Please select connection type');return false;}
+    const l=document.getElementById('aLoad').value;
+    if(!l||parseFloat(l)<=0){applyAlert('Please enter required load in kW');return false;}
+    if(!document.getElementById('aPhase').value){applyAlert('Please select phase type');return false;}
+    if(!document.getElementById('aPurpose').value){applyAlert('Please select purpose of use');return false;}
+    if(!document.getElementById('aPropDesc').value.trim()){applyAlert('Please enter property description');return false;}
+  }
+  if(s===3){
+    if(!document.getElementById('aDocId').files.length){applyAlert('Please upload proof of identity');return false;}
+    if(!document.getElementById('aDocAddr').files.length){applyAlert('Please upload proof of address');return false;}
+    if(!document.getElementById('aDocTax').files.length){applyAlert('Please upload property tax receipt');return false;}
+  }
+  return true;
+}
+function applyNext(target){
+  if(target>applyStep&&!validateApplyStep(applyStep))return;
+  document.getElementById('aStep'+applyStep).classList.add('hidden');
+  document.getElementById('aStep'+target).classList.remove('hidden');
+  for(let i=1;i<=4;i++){
+    const si=document.getElementById('si'+i);
+    const dot=si.querySelector('.step-dot');
+    si.classList.remove('active','done');
+    dot.textContent=i;
+    if(i<target){si.classList.add('done');dot.textContent='✓';}
+    else if(i===target)si.classList.add('active');
+  }
+  if(target===4)buildApplyReview();
+  applyStep=target;
+}
+function buildApplyReview(){
+  const data={
+    'Full Name':document.getElementById('aName').value,
+    'Mobile':document.getElementById('aPhone').value,
+    'Email':document.getElementById('aEmail').value||'Not provided',
+    'District':document.getElementById('aDistrict').value,
+    'Pincode':document.getElementById('aPincode').value,
+    'Connection Type':document.getElementById('aConnType').value,
+    'Required Load':document.getElementById('aLoad').value+' kW',
+    'Phase':document.getElementById('aPhase').value,
+    'Purpose':document.getElementById('aPurpose').value,
+    'Property':document.getElementById('aPropDesc').value
+  };
+  document.getElementById('aReviewContent').innerHTML=Object.entries(data).map(([k,v])=>`
+    <div style="display:flex;gap:1rem;border-bottom:1px solid var(--border);padding:.35rem 0">
+      <span style="color:var(--text2);min-width:160px;font-size:.82rem">${k}</span>
+      <span style="font-size:.88rem">${v}</span>
+    </div>`).join('');
+}
+function applySubmit(){
+  const apps=DB.get('pg_apps');
+  const year=new Date().getFullYear();
+  const refId=`TN-${year}-${String(apps.length+101).padStart(5,'0')}`;
+  apps.push({
+    id:refId,name:document.getElementById('aName').value,
+    phone:document.getElementById('aPhone').value,email:document.getElementById('aEmail').value,
+    address:document.getElementById('aAddress').value,district:document.getElementById('aDistrict').value,
+    pincode:document.getElementById('aPincode').value,type:document.getElementById('aConnType').value,
+    load:document.getElementById('aLoad').value,phase:document.getElementById('aPhase').value,
+    purpose:document.getElementById('aPurpose').value,desc:document.getElementById('aPropDesc').value,
+    status:'pending',remarks:'Application received — under review',
+    date:new Date().toISOString().split('T')[0]
+  });
+  DB.set('pg_apps',apps);
+  document.getElementById('aStep4').classList.add('hidden');
+  document.getElementById('applyStepperUI').classList.add('hidden');
+  document.getElementById('aSuccess').classList.remove('hidden');
+  document.getElementById('aRefNum').textContent='📋 Reference: '+refId;
+}
+
+// ==================== TRACK PAGE ====================
+function buildTimeline(status){
+  const stages=['pending','processing','approved','completed'];
+  const labels=['Submitted','Under Review','Approved','Connected'];
+  const icons=['📝','🔍','✅','⚡'];
+  if(status==='rejected')return`<div style="color:var(--red);padding:.6rem;font-size:.85rem">❌ Application Rejected — Please reapply with correct documents</div>`;
+  const idx=stages.indexOf(status);
+  return`<div class="timeline">`+stages.map((s,i)=>{
+    const done=i<idx,cur=i===idx;
+    return`${i>0?`<div class="tl-line${i<=idx?' done':''}"></div>`:''}
+    <div class="tl-step">
+      <div class="tl-dot${cur?' current':done?' done':''}">${icons[i]}</div>
+      <div class="tl-label">${labels[i]}</div>
+    </div>`;
+  }).join('')+'</div>';
+}
+function renderTrackCard(a){
+  return`<div class="card" style="margin-bottom:1rem;animation:fadeIn .3s ease">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.6rem;margin-bottom:.6rem">
+      <div><div style="font-family:var(--font-d);font-size:1.1rem;font-weight:700">${a.name}</div><div style="color:var(--accent);font-size:.82rem;margin-top:.15rem">${a.id}</div></div>
+      <span class="badge badge-${a.status}">${a.status}</span>
+    </div>
+    ${buildTimeline(a.status)}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-top:.75rem">
+      ${[['Type',a.type],['Load',a.load+' kW'],['District',a.district],['Applied',a.date]].map(([l,v])=>`<div style="background:var(--bg2);padding:.65rem;border-radius:8px"><div style="color:var(--text2);font-size:.68rem;margin-bottom:.2rem;text-transform:uppercase">${l}</div><div style="font-weight:600;font-size:.85rem">${v}</div></div>`).join('')}
+    </div>
+    <div style="margin-top:.65rem;font-size:.82rem;padding:.65rem;background:var(--bg2);border-radius:8px"><span style="color:var(--text2)">Remark:</span> ${a.remarks}</div>
+  </div>`;
+}
+function trackSearch(){
+  const ref=(document.getElementById('tRef').value||'').trim().toUpperCase();
+  const phone=(document.getElementById('tPhone').value||'').trim();
+  const apps=DB.get('pg_apps');
+  let found=[];
+  if(ref)found=apps.filter(a=>a.id===ref);
+  else if(phone)found=apps.filter(a=>a.phone===phone);
+  const el=document.getElementById('trackResults');
+  if(!found.length){el.innerHTML=`<div class="alert alert-e">⚠ No application found. Check your reference number or mobile number.</div>`;return;}
+  el.innerHTML=found.map(renderTrackCard).join('');
+}
+function trackShowAll(){
+  const apps=DB.get('pg_apps');
+  document.getElementById('trackResults').innerHTML=
+    `<p style="font-family:var(--font-d);font-weight:700;margin-bottom:1rem">All Applications (${apps.length})</p>`+
+    apps.map(renderTrackCard).join('');
+}
+['tRef','tPhone'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')trackSearch()}));
+
+// ==================== DASHBOARD ====================
+let dashFiltered=[],dashPage=1;const DPER=8;
+function dashInit(){
+  const apps=DB.get('pg_apps');
+  dashFiltered=[...apps];
+  // KPIs
+  const cnt=s=>apps.filter(a=>a.status===s).length;
+  document.getElementById('dashKPI').innerHTML=[
+    {l:'Total Applications',v:apps.length,c:'var(--accent)',d:'All time'},
+    {l:'Pending Review',v:cnt('pending'),c:'var(--yellow)',d:'Awaiting action'},
+    {l:'Processing',v:cnt('processing'),c:'var(--electric)',d:'In progress'},
+    {l:'Approved',v:cnt('approved'),c:'var(--green)',d:'Ready to connect'},
+    {l:'Completed',v:cnt('completed'),c:'var(--accent)',d:'Active connections'},
+  ].map(k=>`<div class="kpi-card"><div class="kc-label">${k.l}</div><div class="kc-val" style="color:${k.c}">${k.v}</div><div class="kc-delta">${k.d}</div></div>`).join('');
+  // Charts
+  const statusColors={pending:'var(--yellow)',processing:'var(--electric)',approved:'var(--green)',completed:'var(--accent)',rejected:'var(--red)'};
+  const typeColors={Domestic:'var(--green)',Commercial:'var(--electric)',Industrial:'var(--accent)',Agricultural:'#80cfa9'};
+  const byStatus={},byType={};
+  apps.forEach(a=>{byStatus[a.status]=(byStatus[a.status]||0)+1;const t=a.type.split(' ')[0];byType[t]=(byType[t]||0)+1;});
+  document.getElementById('dashStatusChart').innerHTML=mkBar(byStatus,statusColors);
+  document.getElementById('dashTypeChart').innerHTML=mkBar(byType,typeColors);
+  dashRenderTable();
+}
+function mkBar(data,colors){
+  const max=Math.max(...Object.values(data));
+  return Object.entries(data).map(([l,v])=>`<div class="bar-item">
+    <div class="bar-label">${l}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${max?Math.round(v/max*100):0}%;background:${colors[l]||'var(--accent)'}"></div></div>
+    <div class="bar-count">${v}</div>
+  </div>`).join('');
+}
+function dashFilter(){
+  const q=(document.getElementById('dashSearch').value||'').toLowerCase();
+  const sf=document.getElementById('dashStatus').value;
+  const apps=DB.get('pg_apps');
+  dashFiltered=apps.filter(a=>(!q||(a.id+a.name+a.district).toLowerCase().includes(q))&&(!sf||a.status===sf));
+  dashPage=1;dashRenderTable();
+}
+function dashRenderTable(){
+  const start=(dashPage-1)*DPER,end=start+DPER;
+  const slice=dashFiltered.slice(start,end);
+  document.getElementById('dashTableBody').innerHTML=slice.map(a=>`<tr>
+    <td><span style="color:var(--accent);font-weight:600;font-size:.8rem">${a.id}</span></td>
+    <td>${a.name}</td><td>${a.type}</td><td>${a.load} kW</td><td>${a.district}</td><td>${a.date}</td>
+    <td><span class="badge badge-${a.status}">${a.status}</span></td>
+  </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text2);padding:1.5rem">No applications found</td></tr>';
+  const pages=Math.ceil(dashFiltered.length/DPER);
+  document.getElementById('dashPager').innerHTML=Array.from({length:pages},(_,i)=>`<button onclick="dashGoPage(${i+1})" style="padding:.35rem .75rem;border-radius:6px;cursor:pointer;font-size:.78rem;background:${i+1===dashPage?'var(--accent)':'var(--card2)'};color:${i+1===dashPage?'#000':'var(--text)'};border:1px solid ${i+1===dashPage?'var(--accent)':'var(--border)'};font-family:var(--font-b);transition:all .2s">${i+1}</button>`).join('');
+}
+function dashGoPage(p){dashPage=p;dashRenderTable();}
+
+// ==================== ADMIN ====================
+let adminIsLoggedIn=false;
+function doAdminLogin(){
+  const u=document.getElementById('alUser').value,p=document.getElementById('alPass').value;
+  if(u==='admin'&&p==='admin123'){
+    adminIsLoggedIn=true;
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('adminPanel').classList.remove('hidden');
+    adminFilter();
+  }else{
+    document.getElementById('alError').innerHTML='<div class="alert alert-e">Invalid credentials</div>';
+    setTimeout(()=>document.getElementById('alError').innerHTML='',3000);
+  }
+}
+document.getElementById('alPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAdminLogin()});
+function doAdminLogout(){
+  adminIsLoggedIn=false;
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('adminLogin').classList.remove('hidden');
+}
+function adminFilter(){
+  if(!adminIsLoggedIn)return;
+  const q=(document.getElementById('adminSearch').value||'').toLowerCase();
+  const sf=document.getElementById('adminSF').value;
+  const apps=DB.get('pg_apps');
+  const filtered=apps.filter(a=>(!q||(a.id+a.name+a.district+a.phone).toLowerCase().includes(q))&&(!sf||a.status===sf));
+  document.getElementById('adminTableBody').innerHTML=filtered.map(a=>`<tr>
+    <td><span style="color:var(--accent);font-weight:600;font-size:.78rem">${a.id}</span></td>
+    <td>${a.name}</td><td style="color:var(--text2);font-size:.8rem">${a.phone}</td>
+    <td>${a.type}</td><td>${a.load} kW</td><td>${a.district}</td><td>${a.date}</td>
+    <td><span class="badge badge-${a.status}">${a.status}</span></td>
+    <td><button onclick="openEdit('${a.id}')" style="background:transparent;border:1px solid var(--electric);color:var(--electric);padding:.28rem .65rem;border-radius:6px;cursor:pointer;font-size:.75rem;transition:all .2s" onmouseover="this.style.background='rgba(0,212,255,.1)'" onmouseout="this.style.background='transparent'">Edit</button></td>
+    <td><button onclick="deleteApp('${a.id}')" style="background:transparent;border:1px solid var(--red);color:var(--red);padding:.28rem .65rem;border-radius:6px;cursor:pointer;font-size:.75rem;transition:all .2s" onmouseover="this.style.background='rgba(255,23,68,.1)'" onmouseout="this.style.background='transparent'">Del</button></td>
+  </tr>`).join('')||'<tr><td colspan="10" style="text-align:center;padding:1.5rem;color:var(--text2)">No applications found</td></tr>';
+}
+function openEdit(id){
+  const app=DB.get('pg_apps').find(a=>a.id===id);
+  if(!app)return;
+  document.getElementById('editModalId').value=id;
+  document.getElementById('editModalStatus').value=app.status;
+  document.getElementById('editModalRemarks').value=app.remarks;
+  document.getElementById('editModal').classList.remove('hidden');
+}
+function closeEditModal(){document.getElementById('editModal').classList.add('hidden');}
+function saveEdit(){
+  const id=document.getElementById('editModalId').value;
+  const apps=DB.get('pg_apps');
+  const i=apps.findIndex(a=>a.id===id);
+  if(i>=0){apps[i].status=document.getElementById('editModalStatus').value;apps[i].remarks=document.getElementById('editModalRemarks').value;}
+  DB.set('pg_apps',apps);closeEditModal();adminFilter();
+}
+function deleteApp(id){
+  if(!confirm(`Delete application ${id}?`))return;
+  DB.set('pg_apps',DB.get('pg_apps').filter(a=>a.id!==id));
+  adminFilter();
+}
+function addSampleApp(){
+  const names=['Vijay Mohan','Sunita Patel','Ramu Krishnaswamy','Lakshmi Devi','Bala Subramaniam'];
+  const types=['Domestic (LT)','Commercial (LT)','Industrial (HT)','Agricultural'];
+  const areas=['Chennai','Coimbatore','Madurai','Salem','Trichy'];
+  const apps=DB.get('pg_apps');
+  apps.push({
+    id:`TN-${new Date().getFullYear()}-${String(apps.length+101).padStart(5,'0')}`,
+    name:names[Math.floor(Math.random()*names.length)],type:types[Math.floor(Math.random()*types.length)],
+    load:String(Math.floor(Math.random()*50)+2),phase:'Single Phase (1Ph)',purpose:'Residence',
+    district:areas[Math.floor(Math.random()*areas.length)],
+    phone:'98'+String(Math.floor(10000000+Math.random()*89999999)),
+    email:'',address:'Sample Address',pincode:'600001',desc:'Sample property',
+    status:'pending',remarks:'Application received',date:new Date().toISOString().split('T')[0]
+  });
+  DB.set('pg_apps',apps);adminFilter();
+}
+function exportCSV(){
+  const apps=DB.get('pg_apps');
+  const rows=apps.map(a=>[a.id,a.name,a.type,a.load+' kW',a.district,a.status,a.date,a.phone].join(','));
+  const csv=['ID,Name,Type,Load,District,Status,Date,Phone',...rows].join('\n');
+  const el=document.createElement('a');
+  el.href='data:text/csv,'+encodeURIComponent(csv);
+  el.download='powergrid_applications.csv';el.click();
+}
+</script>
+</body>
+</html>
